@@ -1,10 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
-class countprovider extends ChangeNotifier{
-  int _count=0;
-  int get count=>_count;
-  void increment(){
-    _count++;
-    notifyListeners();
-  }
+class sliderprovider extends ChangeNotifier{
+int _count=0;
+int get count=>_count;
+void valueincrement(){
+_count++;
+notifyListeners();
+}
+void valuedricement(){
+  _count--;
+  notifyListeners();
+}
 }

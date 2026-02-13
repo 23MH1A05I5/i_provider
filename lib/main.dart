@@ -11,7 +11,7 @@ class Mycore extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(providers: [ChangeNotifierProvider(create:(context)=> countprovider())],
+    return MultiProvider(providers: [ChangeNotifierProvider(create:(context)=> sliderprovider())],
     child: Myapp(),
     );
   }
@@ -28,20 +28,32 @@ class Myapp extends StatelessWidget {
 }
 class counterscreen extends StatelessWidget {
   const counterscreen({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
+    final slider=context.watch<sliderprovider>();
     return Scaffold(
       appBar: AppBar(),
-      body: Center(
-        child: Consumer<countprovider>(builder:(context, value, child) => 
-        Text("${value.count}",style: TextStyle(fontSize: 30),)),
-
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+         Row(mainAxisAlignment: MainAxisAlignment.center,
+         children: [Text(slider.count.toStringAsFixed(0))],),
+         Row(mainAxisAlignment: MainAxisAlignment.center,children: [
+          FloatingActionButton(onPressed:(){
+          context.read<sliderprovider>().valueincrement();
+          }),
+          SizedBox(width: 10,),
+          FloatingActionButton(onPressed: (){
+            context.read<sliderprovider>().valuedricement();
+          })
+         ],
+         )
+        
+        ],
       ),
-      floatingActionButton: FloatingActionButton(onPressed: 
-      (){
-        context.read<countprovider>().increment();
-      }),
+      
     );
   }
 }
